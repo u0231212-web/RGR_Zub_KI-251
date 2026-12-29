@@ -24,7 +24,7 @@ docker compose up -d --build
 
 ## ER-діаграма та перелік таблиць
 
-<img width="712" height="501" alt="image" src="https://github.com/user-attachments/assets/099b0009-a25a-45d6-b011-a2c966f7366e" />
+<img width="712" height="501" alt="Знімок екрана 2026-12-29 145738" src="https://github.com/user-attachments/assets/660ca9a9-93e7-4914-b7cf-72e00aa142a6" />
 
 
 - `Season` — сезони змагань (`season_id`, `year`).
