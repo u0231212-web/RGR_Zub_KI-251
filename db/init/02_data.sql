@@ -18,7 +18,7 @@ INSERT INTO `Team` (`team_id`, `name`, `city`, `stadium_id`) VALUES
 (4, 'ФК «Чорноморець» (Одеса)', 'Одеса', 4);
 
 -- Гравці клубів Прем'єр-ліги
-INSERT INTO `player` (`player_id`, `first_name`, `last_name`, `position`, `team_id`) VALUES
+INSERT INTO `player` (`player_id`, `full_name`, `last_name`, `position`, `team_id`) VALUES
 (1, 'Андрій', 'Ярмоленко', 'Півзахисник', 1),
 (2, 'Віталій', 'Буяльський', 'Півзахисник', 1),
 (3, 'Георгій', 'Судаков', 'Півзахисник', 2),
