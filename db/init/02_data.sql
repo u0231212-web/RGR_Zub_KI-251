@@ -27,7 +27,7 @@ INSERT INTO `player` (`player_id`, `full_name`, `position`, `team_id`) VALUES
 (6, 'Дмитро Юсов', 'Півзахисник', 4);
 
 -- Матчі чемпіонату Прем'єр-ліги
-INSERT INTO `Match` (`match_id`, `season_id`, `home_team_id`, `away_team_id`, `stadium_id`, `match_date`, `home_score`, `away_score`) VALUES
+INSERT INTO `Match` (`match_id`, `season_id`, `home_team_id`, `away_team_id`, `stadium_id`, `match_date`, `home_goals`, `away_goals`) VALUES
 (1, 1, 1, 2, 1, '2025-08-15 18:30:00', 2, 1),
 (2, 1, 3, 4, 3, '2025-08-16 15:00:00', 1, 1),
 (3, 1, 2, 3, 2, '2025-08-22 19:00:00', 3, 0);
