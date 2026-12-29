@@ -24,16 +24,8 @@ docker compose up -d --build
 
 ## ER-діаграма та перелік таблиць
 
-```mermaid
-erDiagram
-    Season ||--o{ Match : has
-    Stadium ||--o{ Team : hosts
-    Team ||--o{ Match : home_team
-    Team ||--o{ Match : away_team
-    Team ||--o{ Player : employs
-    Match ||--o{ Match_event : contains
-    Player ||--o{ Match_event : involved_in
-```
+<img width="712" height="501" alt="image" src="https://github.com/user-attachments/assets/099b0009-a25a-45d6-b011-a2c966f7366e" />
+
 
 - `Season` — сезони змагань (`season_id`, `year`).
 - `Stadium` — стадіони (`stadium_id`, `name`, `city`, `capacity`).
