@@ -13,7 +13,7 @@ $joinsSql = ' FROM `Match` t '
     . 'LEFT JOIN `Season` r1 ON t.`season_id` = r1.`season_id` '
     . 'LEFT JOIN `Team` r2 ON t.`home_team_id` = r2.`team_id` '
     . 'LEFT JOIN `Team` r3 ON t.`away_team_id` = r3.`team_id` '
-    . 'LEFT JOIN `Стадіон` r4 ON t.`stadium_id` = r4.`stadium_id`';
+    . 'LEFT JOIN `Stadium` r4 ON t.`stadium_id` = r4.`stadium_id`';
 
 $whereSql = '';
 $params   = [];
@@ -78,6 +78,10 @@ require __DIR__ . '/../../src/header.php';
   </thead>
   <tbody>
   <?php foreach ($rows as $row): ?>
+    <?php
+      $homeScore = $row['home_score'] ?? $row['home_goals'] ?? '';
+      $awayScore = $row['away_score'] ?? $row['away_goals'] ?? '';
+    ?>
     <tr>
       <td><?= (int)$row['match_id'] ?></td>
       <td><?= h((string)($row['fk_season_id'] ?? $row['season_id'] ?? '')) ?></td>
@@ -85,8 +89,8 @@ require __DIR__ . '/../../src/header.php';
       <td><?= h((string)($row['fk_away_team_id'] ?? $row['away_team_id'] ?? '')) ?></td>
       <td><?= h((string)($row['fk_stadium_id'] ?? $row['stadium_id'] ?? '')) ?></td>
       <td><?= h((string)($row['match_date'] ?? '')) ?></td>
-      <td><?= h((string)($row['home_score'] ?? '')) ?></td>
-      <td><?= h((string)($row['away_score'] ?? '')) ?></td>
+      <td><?= h((string)$homeScore) ?></td>
+      <td><?= h((string)$awayScore) ?></td>
       <td>
         <?php if ($canEdit): ?>
           <a class="btn light" href="edit.php?id=<?= (int)$row['match_id'] ?>">Редагувати</a>

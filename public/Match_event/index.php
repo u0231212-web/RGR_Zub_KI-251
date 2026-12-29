@@ -9,7 +9,7 @@ $q       = trim((string)($_GET['q'] ?? ''));
 $page    = max(1, (int)($_GET['page'] ?? 1));
 $perPage = 10;
 
-$joinsSql = ' FROM `Match_event` t '
+$joinsSql = ' FROM `Match_event` AS t '
     . 'LEFT JOIN `Match` r1 ON t.`match_id` = r1.`match_id` '
     . 'LEFT JOIN `Team` ht ON ht.`team_id` = r1.`home_team_id` '
     . 'LEFT JOIN `Team` at ON at.`team_id` = r1.`away_team_id` '
@@ -19,11 +19,10 @@ $whereSql = '';
 $params   = [];
 if ($q !== '') {
     $like     = '%' . $q . '%';
-    $whereSql = ' WHERE (t.`event_type` LIKE :q OR r2.`first_name` LIKE :q2 OR r2.`last_name` LIKE :q3 OR ht.`name` LIKE :q4 OR at.`name` LIKE :q5)';
-    $params   = [
+    $whereSql = ' WHERE (t.`event_type` LIKE :q OR r2.`full_name` LIKE :q2 OR ht.`name` LIKE :q4 OR at.`name` LIKE :q5)';
+    $params = [
         ':q'  => $like,
         ':q2' => $like,
-        ':q3' => $like,
         ':q4' => $like,
         ':q5' => $like,
     ];
@@ -39,7 +38,7 @@ $offset = ($page - 1) * $perPage;
 $stmt = $pdo->prepare(
     'SELECT t.*, '
     . 'CONCAT("#", r1.`match_id`, " ", COALESCE(ht.`name`, "?"), " vs ", COALESCE(at.`name`, "?")) AS `match_label`, '
-    . 'TRIM(CONCAT(COALESCE(r2.`first_name`, ""), " ", COALESCE(r2.`last_name`, ""))) AS `player_label`'
+    . 'COALESCE(r2.`full_name`, "") AS `player_label`'
     . $joinsSql
     . $whereSql
     . ' ORDER BY t.`event_id` DESC LIMIT :limit OFFSET :offset'

@@ -1,9 +1,11 @@
--- Стадіони клубі УПЛ
-INSERT INTO `Стадіон` (`stadium_id`, `name`, `capacity`) VALUES
+SET NAMES utf8mb4;
+
+-- Стадіони клубів УПЛ
+INSERT INTO `Stadium` (`stadium_id`, `name`, `capacity`) VALUES
 (1, 'НСК «Олімпійський»', 70000),
 (2, '«Донбас Арена»', 50000),
 (3, '«Арена Львів»', 34915),
-(4, 'Стадіон «Чорноморець»', 34164);
+(4, '«Чорноморець»', 34164);
 
 -- Сезони Прем'єр-ліги
 INSERT INTO `Season` (`season_id`, `year`) VALUES
@@ -28,9 +30,9 @@ INSERT INTO `player` (`player_id`, `full_name`, `position`, `team_id`) VALUES
 
 -- Матчі чемпіонату Прем'єр-ліги
 INSERT INTO `Match` (`match_id`, `season_id`, `home_team_id`, `away_team_id`, `stadium_id`, `match_date`, `home_goals`, `away_goals`) VALUES
-(1, 1, 1, 2, 1, '2025-08-15 18:30:00', 2, 1),
-(2, 1, 3, 4, 3, '2025-08-16 15:00:00', 1, 1),
-(3, 1, 2, 3, 2, '2025-08-22 19:00:00', 3, 0);
+(1, 1, 1, 2, 1, '2025-08-15', 2, 1),
+(2, 1, 3, 4, 3, '2025-08-16', 1, 1),
+(3, 1, 2, 3, 2, '2025-08-22', 3, 0);
 
 -- Події матчів Прем'єр-ліги (голи, картки тощо)
 INSERT INTO `Match_event` (`event_id`, `match_id`, `player_id`, `event_type`, `minute`) VALUES

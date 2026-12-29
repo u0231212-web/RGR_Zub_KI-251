@@ -6,7 +6,7 @@ csrf_check();
 $id = (int)($_POST['id'] ?? 0);
 if ($id <= 0) { flash('err', 'Некоректний ID стадіону'); redirect('index.php'); }
 try {
-    $stmt = db()->prepare("DELETE FROM `Стадіон` WHERE `stadium_id` = :id");
+    $stmt = db()->prepare("DELETE FROM `Stadium` WHERE `stadium_id` = :id");
     $stmt->execute([':id' => $id]);
     flash('ok', 'Запис видалено');
 } catch (PDOException $e) {

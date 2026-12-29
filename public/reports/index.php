@@ -15,20 +15,20 @@ SELECT
   t.`name` AS `team_name`,
   COUNT(m.`match_id`) AS `matches_played`,
   SUM(CASE
-    WHEN m.`home_team_id` = t.`team_id` THEN COALESCE(m.`home_score`, 0)
-    WHEN m.`away_team_id` = t.`team_id` THEN COALESCE(m.`away_score`, 0)
+    WHEN m.`home_team_id` = t.`team_id` THEN COALESCE(m.`home_goals`, 0)
+    WHEN m.`away_team_id` = t.`team_id` THEN COALESCE(m.`away_goals`, 0)
     ELSE 0
   END) AS `goals_for`,
   SUM(CASE
-    WHEN m.`home_team_id` = t.`team_id` THEN COALESCE(m.`away_score`, 0)
-    WHEN m.`away_team_id` = t.`team_id` THEN COALESCE(m.`home_score`, 0)
+    WHEN m.`home_team_id` = t.`team_id` THEN COALESCE(m.`away_goals`, 0)
+    WHEN m.`away_team_id` = t.`team_id` THEN COALESCE(m.`home_goals`, 0)
     ELSE 0
   END) AS `goals_against`,
   SUM(CASE
     WHEN m.`match_id` IS NULL THEN 0
-    WHEN (m.`home_team_id` = t.`team_id` AND m.`home_score` > m.`away_score`)
-      OR (m.`away_team_id` = t.`team_id` AND m.`away_score` > m.`home_score`) THEN 3
-    WHEN m.`home_score` = m.`away_score` THEN 1
+    WHEN (m.`home_team_id` = t.`team_id` AND COALESCE(m.`home_goals`, 0) > COALESCE(m.`away_goals`, 0))
+      OR (m.`away_team_id` = t.`team_id` AND COALESCE(m.`away_goals`, 0) > COALESCE(m.`home_goals`, 0)) THEN 3
+    WHEN COALESCE(m.`home_goals`, 0) = COALESCE(m.`away_goals`, 0) THEN 1
     ELSE 0
   END) AS `points`
 FROM `Team` t
